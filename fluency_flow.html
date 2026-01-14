@@ -140,18 +140,20 @@
     <!-- Navbar (Dropdown active) -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="home.html">Speech Buddy</a>
+            <a class="navbar-brand" href="index.html">Speech Buddy</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="aiprognosistool.html">AI Prognosis Tool</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Therapy Games</a>
-                        <ul class="dropdown-menu">
+                        <a class="nav-link dropdown-toggle active" href="#" id="gamesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Therapy Games
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="gamesDropdown">
                             <li><a class="dropdown-item" href="articulation_adventures.html">Articulation Adventures</a>
                             </li>
                             <li><a class="dropdown-item" href="phonology_fun.html">Phonology Fun</a></li>
@@ -162,7 +164,6 @@
                             <li><a class="dropdown-item" href="therapygames.html">All Games Overview</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -170,17 +171,29 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
                             <li><a class="dropdown-item" href="soundguides.html">Sound Practice Guides</a></li>
-                            <li><a class="dropdown-item" href="guide_rl_roadmap.html">R & L Roadmap</a></li>
-                            <li><a class="dropdown-item" href="guide_sibilants_fricatives.html">Sibilants &
-                                    Fricatives</a></li>
+                            <li><a class="dropdown-item" href="parent_resources.html">Parent Resources</a></li>
+                            <li><a class="dropdown-item" href="faq_disclaimer.html">FAQ & Ethics</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="about.html">About Speech Delays</a></li>
                         </ul>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aiDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            AI Tools
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aiDropdown">
+                            <li><a class="dropdown-item" href="childprofile.html">Child Profile Input</a></li>
+                            <li><a class="dropdown-item" href="aiprognosistool.html">AI Prognosis Tool</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                     <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-3 px-4"
-                            href="login.html">Login/Signup</a></li>
+                            href="login.html">Login/Signup</a>
+                    </li>
                 </ul>
             </div>
         </div>

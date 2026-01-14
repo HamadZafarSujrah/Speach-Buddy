@@ -408,15 +408,14 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="home.html">Speech Buddy</a>
+            <a class="navbar-brand" href="index.html">Speech Buddy</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="aiprognosistool.html">AI Prognosis Tool</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="gamesDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -433,7 +432,6 @@
                             <li><a class="dropdown-item" href="therapygames.html">All Games Overview</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -441,15 +439,26 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
                             <li><a class="dropdown-item" href="soundguides.html">Sound Practice Guides</a></li>
-                            <li><a class="dropdown-item" href="guide_rl_roadmap.html">R & L Roadmap</a></li>
-                            <li><a class="dropdown-item" href="guide_sibilants_fricatives.html">Sibilants &
-                                    Fricatives</a></li>
+                            <li><a class="dropdown-item" href="parent_resources.html">Parent Resources</a></li>
+                            <li><a class="dropdown-item" href="faq_disclaimer.html">FAQ & Ethics</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="about.html">About Speech Delays</a></li>
                         </ul>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aiDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            AI Tools
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aiDropdown">
+                            <li><a class="dropdown-item" href="childprofile.html">Child Profile Input</a></li>
+                            <li><a class="dropdown-item" href="aiprognosistool.html">AI Prognosis Tool</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                     <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-3 px-4"
                             href="login.html">Login/Signup</a>
                     </li>
@@ -511,12 +520,17 @@
 
             <div class="row g-5">
                 <div class="col-md-6 col-lg-4" data-aos="fade-right" data-aos-delay="100">
-                    <div class="feature-card text-center">
-                        <i class="fas fa-robot feature-icon text-primary"></i>
-                        <h4>AI Progress Predictor</h4>
-                        <p>Get personalized forecasts for speech sound mastery – know when 'r', 's', or 'l' sounds will
-                            click for your child.</p>
-                    </div>
+                    <a href="childprofile.html" class="text-decoration-none text-dark">
+                        <div class="feature-card text-center h-100">
+                            <i class="fas fa-robot feature-icon text-primary"></i>
+                            <h4>AI Progress Predictor</h4>
+                            <p>Get personalized forecasts for speech sound mastery – know when 'r', 's', or 'l' sounds
+                                will
+                                click for your child.</p>
+                            <span class="btn btn-link text-primary mt-auto">Try AI Tools <i
+                                    class="fas fa-arrow-right ms-2"></i></span>
+                        </div>
+                    </a>
                 </div>
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="feature-card text-center">
@@ -588,13 +602,14 @@
                     </a>
                 </div>
                 <div class="col-md-4" data-aos="flip-right" data-aos-delay="400">
-                    <a href="progresstracker.html" class="text-decoration-none">
+                    <a href="childprofile.html" class="text-decoration-none">
                         <div class="card quick-link-card h-100">
-                            <img src="	https://img.freepik.com/free-vector/hand-drawn-spe…ection_52683-78405.jpg?semt=ais_hybrid&w=740&q=80"
-                                class="card-img-top" alt="Child playing educational game">
+                            <img src="https://static.vecteezy.com/system/resources/previews/007/116/232/non_2x/robot-assistant-innovation-concept-industrial-robot-working-intelligence-ai-chatbot-support-modern-technology-for-education-and-business-cartoon-flat-illustration-vector.jpg"
+                                class="card-img-top" alt="AI Robot helping children">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Sound Practice Guides</h5>
-                                <p>Step-by-step guides for practicing specific speech sounds at home</p>
+                                <h5 class="card-title">AI Prognosis Tool</h5>
+                                <p>Input your child's profile to get personalized AI insights and mastery predictions
+                                </p>
                             </div>
                         </div>
                     </a>
@@ -617,7 +632,8 @@
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                         <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
-                    <p><a href="#" class="text-white text-decoration-underline">Contact Us</a> | © 2026 Speech Buddy.
+                    <p><a href="contact.html" class="text-white text-decoration-underline">Contact Us</a> | © 2026
+                        Speech Buddy.
                         All rights reserved.</p>
                 </div>
             </div>

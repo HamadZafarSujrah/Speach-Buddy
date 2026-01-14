@@ -375,15 +375,14 @@
     <!-- Global Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="home.html">Speech Buddy</a>
+            <a class="navbar-brand" href="index.html">Speech Buddy</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="aiprognosistool.html">AI Prognosis Tool</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="gamesDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -400,7 +399,6 @@
                             <li><a class="dropdown-item" href="therapygames.html">All Games Overview</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -408,15 +406,26 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
                             <li><a class="dropdown-item" href="soundguides.html">Sound Practice Guides</a></li>
-                            <li><a class="dropdown-item" href="guide_rl_roadmap.html">R & L Roadmap</a></li>
-                            <li><a class="dropdown-item" href="guide_sibilants_fricatives.html">Sibilants &
-                                    Fricatives</a></li>
+                            <li><a class="dropdown-item" href="parent_resources.html">Parent Resources</a></li>
+                            <li><a class="dropdown-item" href="faq_disclaimer.html">FAQ & Ethics</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="about.html">About Speech Delays</a></li>
                         </ul>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="aiDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            AI Tools
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aiDropdown">
+                            <li><a class="dropdown-item active" href="childprofile.html">Child Profile Input</a></li>
+                            <li><a class="dropdown-item" href="aiprognosistool.html">AI Prognosis Tool</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                     <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-3 px-4"
                             href="login.html">Login/Signup</a>
                     </li>
@@ -425,29 +434,29 @@
         </div>
     </nav>
 
-    <!-- Child Profile Form -->
+    <!-- Child Profile Input Form -->
     <section class="py-5 mt-5 flex-grow-1">
         <div class="container py-5">
             <div class="row justify-content-center">
                 <div class="col-lg-8 col-md-10">
                     <div class="profile-card mx-auto" data-aos="fade-up">
-                        <h2>Child Profile</h2>
-                        <p class="lead">Help us understand your child's needs to provide accurate AI-powered insights
-                        </p>
+                        <h2>Child Profile Input Form</h2>
+                        <p class="lead">Help us collect data for the AI predictor tool using non-identifiable synthetic
+                            information.</p>
 
-                        <form id="profileForm" novalidate>
-                            <!-- Child’s Name/Alias -->
+                        <form id="profileForm" action="aiprognosistool.html" method="GET" novalidate>
+                            <!-- Child’s Alias -->
                             <div class="mb-4">
-                                <label for="childName" class="form-label"><i class="fas fa-child"></i> Child's Name or
-                                    Alias</label>
+                                <label for="childName" class="form-label"><i class="fas fa-mask"></i> Child's Alias (for
+                                    Privacy)</label>
                                 <input type="text" class="form-control" id="childName"
-                                    placeholder="e.g., Alex or Little Star (for privacy)" required>
+                                    placeholder="e.g., Little Star, Alex, Hero-1 (No real names please)" required>
                             </div>
 
                             <!-- Age -->
                             <div class="mb-4">
-                                <label for="age" class="form-label"><i class="fas fa-birthday-cake"></i> Age (in
-                                    years)</label>
+                                <label for="age" class="form-label"><i class="fas fa-birthday-cake"></i> Age
+                                    (Synthetic/Approximate)</label>
                                 <input type="number" class="form-control" id="age" min="2" max="18"
                                     placeholder="e.g., 5" required>
                             </div>
@@ -455,7 +464,7 @@
                             <!-- Speech Disorder Category -->
                             <div class="mb-4">
                                 <label for="disorder" class="form-label"><i class="fas fa-microphone-alt"></i> Primary
-                                    Speech Challenge</label>
+                                    Speech Category</label>
                                 <select class="form-select" id="disorder" required>
                                     <option value="" disabled selected>Select category</option>
                                     <option value="articulation">Articulation Issues</option>
@@ -464,45 +473,49 @@
                                 </select>
                             </div>
 
-                            <!-- Specific Sound Errors (Multi-select checkboxes) -->
+                            <!-- Specific Sound Errors -->
                             <div class="mb-4">
-                                <label class="form-label"><i class="fas fa-volume-up"></i> Specific Sounds Struggled
-                                    With</label>
+                                <label class="form-label"><i class="fas fa-volume-up"></i> Specific Sound Errors (e.g.,
+                                    'r', 's', 'l')</label>
                                 <div class="row g-3">
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="r" id="soundR">
+                                            <input class="form-check-input" type="checkbox" name="sound" value="r"
+                                                id="soundR">
                                             <label class="form-check-label" for="soundR">'R' sounds</label>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="s" id="soundS">
-                                            <label class="form-check-label" for="soundS">'S' / 'Z' sounds
-                                                (lisping)</label>
+                                            <input class="form-check-input" type="checkbox" name="sound" value="s"
+                                                id="soundS">
+                                            <label class="form-check-label" for="soundS">'S' / 'Z' sounds</label>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="l" id="soundL">
+                                            <input class="form-check-input" type="checkbox" name="sound" value="l"
+                                                id="soundL">
                                             <label class="form-check-label" for="soundL">'L' sounds</label>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="th" id="soundTH">
+                                            <input class="form-check-input" type="checkbox" name="sound" value="th"
+                                                id="soundTH">
                                             <label class="form-check-label" for="soundTH">'TH' sounds</label>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="k" id="soundK">
+                                            <input class="form-check-input" type="checkbox" name="sound" value="k"
+                                                id="soundK">
                                             <label class="form-check-label" for="soundK">'K' / 'G' sounds</label>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="other"
+                                            <input class="form-check-input" type="checkbox" name="sound" value="other"
                                                 id="soundOther">
                                             <label class="form-check-label" for="soundOther">Other</label>
                                         </div>
@@ -510,37 +523,31 @@
                                 </div>
                             </div>
 
-                            <!-- Session Notes -->
-                            <div class="mb-4">
-                                <label for="notes" class="form-label"><i class="fas fa-sticky-note"></i> Recent
-                                    Observations / Session Notes</label>
-                                <textarea class="form-control" id="notes" rows="4"
-                                    placeholder="e.g., Improved 's' in words this week, still substituting 'w' for 'r'..."></textarea>
-                            </div>
-
-                            <!-- Progress Frequency -->
+                            <!-- Therapy Frequency -->
                             <div class="mb-5">
-                                <label for="frequency" class="form-label"><i class="fas fa-calendar-week"></i> Therapy
-                                    Sessions Per Week</label>
+                                <label for="frequency" class="form-label"><i class="fas fa-calendar-week"></i> Current
+                                    Therapy Frequency (Sessions / Week)</label>
                                 <select class="form-select" id="frequency" required>
                                     <option value="" disabled selected>Select frequency</option>
+                                    <option value="0">Rarely/Home practice only</option>
                                     <option value="1">1 session</option>
                                     <option value="2">2 sessions</option>
                                     <option value="3">3 sessions</option>
-                                    <option value="4">4 sessions</option>
-                                    <option value="5+">5 or more</option>
+                                    <option value="4+">4 or more</option>
                                 </select>
                             </div>
 
                             <!-- Privacy & Ethics Note -->
-                            <div class="privacy-note text-center">
-                                <i class="fas fa-lock me-2"></i>
-                                Data will be processed using synthetic benchmarks for ethical reasons to ensure privacy.
+                            <div class="privacy-note text-center mb-4">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                <strong>Ethical Notice:</strong> This form collects non-identifiable, synthetic data to
+                                power the AI predictor. Do not use real names or sensitive IDs.
                             </div>
 
                             <!-- Submit Button -->
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-cta-primary btn-lg">Submit & Analyze</button>
+                                <button type="submit" class="btn btn-cta-primary btn-lg">Submit Data & View Prognosis <i
+                                        class="fas fa-chart-line ms-2"></i></button>
                             </div>
                         </form>
                     </div>
@@ -563,7 +570,8 @@
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                         <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
-                    <p><a href="#" class="text-white text-decoration-underline">Contact Us</a> | © 2026 Speech Buddy.
+                    <p><a href="contact.html" class="text-white text-decoration-underline">Contact Us</a> | © 2026
+                        Speech Buddy.
                         All rights reserved.</p>
                 </div>
             </div>
