@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sibilants & Fricatives - Speech Buddy</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-blue: #4A90E2;
+            --soft-yellow: #FFD43B;
+            --warm-orange: #FF8C42;
+            --light-green: #50C878;
+            --bg-light: #F0F8FF;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-blue);
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-blue) !important;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .nav-link:hover {
+            color: var(--warm-orange);
+        }
+
+        .guide-hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-green));
+            color: white;
+            padding: 120px 0 60px;
+            text-align: center;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+        }
+
+        .guide-hero h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .mouth-visual {
+            background: var(--bg-light);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            border: 4px dashed var(--light-green);
+        }
+
+        .mouth-visual img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+        }
+
+        .airflow-cue {
+            background: #fff8e1;
+            border-left: 5px solid var(--soft-yellow);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .mirror-checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist-item {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist-item input {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .airflow-viz {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .airflow-viz-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (Standardized) -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">Speech Buddy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aiprognosistool.html">AI Prognosis Tool</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gamesDropdown"
+                            data-bs-toggle="dropdown">Therapy Games</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="articulation_adventures.html">Articulation Adventures</a>
+                            </li>
+                            <li><a class="dropdown-item" href="phonology_fun.html">Phonology Fun</a></li>
+                            <li><a class="dropdown-item" href="fluency_flow.html">Fluency Flow</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="therapygames.html">All Games Overview</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="resourcesDropdown"
+                            data-bs-toggle="dropdown">Resources</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="soundguides.html">Sound Practice Guides</a></li>
+                            <li><a class="dropdown-item" href="guide_rl_roadmap.html">R & L Roadmap</a></li>
+                            <li><a class="dropdown-item active" href="guide_sibilants_fricatives.html">Sibilants &
+                                    Fricatives</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="about.html">About Speech Delays</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-3 px-4"
+                            href="login.html">Login/Signup</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="guide-hero">
+        <div class="container">
+            <h1 data-aos="zoom-in">Sibilants & Fricatives</h1>
+            <p class="lead" data-aos="fade-up">Mastering 's', 'z', and 'sh' with airflow and placement cues.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <!-- S and Z Section -->
+        <div class="content-section mb-5" data-aos="fade-up">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h2>The "Snake" Sounds (s, z)</h2>
+                    <p class="lead">Keeping the air thin and fast like a stream of water!</p>
+                    <div class="mb-4">
+                        <h5>Mouth Shape:</h5>
+                        <p>Teeth hidden behind a slight smile. The "front door" (your lips) should be open just enough
+                            for air to squeeze through.</p>
+                    </div>
+                    <div class="airflow-cue">
+                        <strong><i class="fas fa-magic me-2"></i> Airflow Strategy:</strong>
+                        <p class="mb-0">Think of a thin straw. Blow air directly through the center of your front teeth.
+                            If the air goes out the sides, it won't sound like a snake!</p>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="mouth-visual">
+                        <img src="images/mouth_shape_s_sound.png" alt="S Mouth Shape">
+                        <p class="mt-3 text-muted"><em>"Hidden teeth, slight smile!"</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SH Section -->
+        <div class="content-section mb-5" data-aos="fade-up" data-aos-delay="200">
+            <div class="row align-items-center flex-row-reverse">
+                <div class="col-lg-7">
+                    <h2>The "Quiet" Sound (sh)</h2>
+                    <p class="lead">Making a wide, soft cushion for the air.</p>
+                    <div class="mb-4">
+                        <h5>Mouth Shape:</h5>
+                        <p>Pucker your lips like you're about to say "whoo" or give a fish kiss. The teeth should be
+                            close but not touching.</p>
+                    </div>
+                    <div class="airflow-cue" style="border-left-color: var(--primary-blue);">
+                        <strong><i class="fas fa-wind me-2"></i> Airflow Strategy:</strong>
+                        <p class="mb-0">Unlike the 's', the 'sh' air is spread out and soft. Imagine you are whispering
+                            "shhh" to a sleeping baby.</p>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="mouth-visual" style="border-color: var(--primary-blue);">
+                        <div class="p-5 text-center">
+                            <i class="fas fa-kiss-wink-heart fa-5x text-primary"></i>
+                            <p class="mt-3 text-muted"><strong>Pucker up!</strong><br>Keep those lips rounded.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mirror Practice Checklist -->
+        <div class="content-section" data-aos="fade-up">
+            <h3 class="text-center mb-4"><i class="fas fa-smile me-2"></i> Mirror Practice Checklist</h3>
+            <p class="text-center text-muted mb-5">Stand in front of a mirror and check these three things:</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <ul class="mirror-checklist">
+                        <li class="checklist-item">
+                            <input type="checkbox">
+                            <div>
+                                <strong>No Tongue Sighting!</strong>
+                                <p class="mb-0 text-muted">Ensure your tongue stays behind your teeth when saying 's'.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox">
+                            <div>
+                                <strong>Steady Airflow</strong>
+                                <p class="mb-0 text-muted">The sound should be long and steady, not short pops.</p>
+                            </div>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox">
+                            <div>
+                                <strong>Lip Shape Check</strong>
+                                <p class="mb-0 text-muted">Are your lips puckered for 'sh' and flat for 's'?</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2026 Speech Buddy. Practice makes progress!</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+
+</html>

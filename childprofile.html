@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Profile - Speech Buddy</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS - Fully consistent with previous pages (Signup, Login/Dashboard) -->
+    <style>
+        :root {
+            --primary-blue: #4A90E2;
+            --soft-yellow: #FFD43B;
+            --warm-orange: #FF8C42;
+            --light-green: #50C878;
+            --bg-light: #F0F8FF;
+            --glow-blue: rgba(74, 144, 226, 0.5);
+        }
+
+        /* Magic wand cursor */
+        body,
+        a,
+        button,
+        .btn,
+        .nav-link,
+        .form-control,
+        .form-check-label,
+        .form-select {
+            cursor: url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'), auto !important;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-blue);
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar.scrolled {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-blue) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--warm-orange);
+        }
+
+        /* Moving Background */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: url('https://thumbs.dreamstime.com/b/abstract-background-illustration-features-cosmic-nebula-vibrant-blue-purple-gold-pink-hues-sparkling-stars-twinkle-across-398659328.jpg') center/cover no-repeat;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.85), rgba(80, 200, 120, 0.75), rgba(255, 212, 59, 0.65));
+        }
+
+        .doodles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .doodle-item {
+            position: absolute;
+            bottom: -100px;
+            opacity: 0.3;
+            animation: rise linear infinite;
+            pointer-events: none;
+        }
+
+        .doodle-item:nth-child(1) {
+            width: 60px;
+            left: 8%;
+            animation-duration: 18s;
+            animation-delay: 0s;
+        }
+
+        .doodle-item:nth-child(2) {
+            width: 80px;
+            left: 22%;
+            animation-duration: 22s;
+            animation-delay: 3s;
+        }
+
+        .doodle-item:nth-child(3) {
+            width: 50px;
+            left: 35%;
+            animation-duration: 15s;
+            animation-delay: 6s;
+        }
+
+        .doodle-item:nth-child(4) {
+            width: 70px;
+            left: 48%;
+            animation-duration: 20s;
+            animation-delay: 1s;
+        }
+
+        .doodle-item:nth-child(5) {
+            width: 55px;
+            left: 62%;
+            animation-duration: 17s;
+            animation-delay: 9s;
+        }
+
+        .doodle-item:nth-child(6) {
+            width: 65px;
+            left: 75%;
+            animation-duration: 19s;
+            animation-delay: 4s;
+        }
+
+        .doodle-item:nth-child(7) {
+            width: 45px;
+            left: 12%;
+            animation-duration: 24s;
+            animation-delay: 7s;
+        }
+
+        .doodle-item:nth-child(8) {
+            width: 75px;
+            left: 85%;
+            animation-duration: 16s;
+            animation-delay: 2s;
+        }
+
+        .doodle-item:nth-child(9) {
+            width: 60px;
+            left: 30%;
+            animation-duration: 21s;
+            animation-delay: 10s;
+        }
+
+        .doodle-item:nth-child(10) {
+            width: 50px;
+            left: 55%;
+            animation-duration: 23s;
+            animation-delay: 5s;
+        }
+
+        .doodle-item:nth-child(11) {
+            width: 70px;
+            left: 90%;
+            animation-duration: 14s;
+            animation-delay: 8s;
+        }
+
+        .doodle-item:nth-child(12) {
+            width: 55px;
+            left: 5%;
+            animation-duration: 25s;
+            animation-delay: 12s;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-1400px) translateX(80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Profile Form Card */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            max-width: 680px;
+            text-align: left;
+        }
+
+        .profile-card h2 {
+            font-size: 2.8rem;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .profile-card .lead {
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.8rem;
+        }
+
+        .form-label i {
+            color: var(--primary-blue);
+            margin-right: 10px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(120, 120, 140, 0.35);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 1.4rem;
+        }
+
+        .form-control::placeholder,
+        .form-select {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(120, 120, 140, 0.5);
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+            color: white;
+        }
+
+        .form-check-input {
+            margin-top: 0.4rem;
+        }
+
+        .btn-cta-primary {
+            background-color: var(--warm-orange);
+            border: none;
+            padding: 14px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(255, 140, 66, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .btn-cta-primary:hover {
+            background-color: var(--soft-yellow);
+            color: var(--primary-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(255, 212, 59, 0.5);
+        }
+
+        .privacy-note {
+            font-size: 0.95rem;
+            color: #555;
+            background: rgba(74, 144, 226, 0.08);
+            padding: 16px;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 15px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--soft-yellow);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column">
+
+    <!-- Moving Background -->
+    <div class="hero-bg">
+        <div class="doodles">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/045/295/349/small/cartoon-doodle-shooting-star-png.png"
+                alt="star" class="doodle-item">
+            <img src="https://static.vecteezy.com/system/resources/previews/011/998/581/non_2x/cute-cartoon-speech-or-message-bubble-shape-doodle-style-element-free-png.png"
+                alt="bubble" class="doodle-item">
+            <img src="https://img.freepik.com/premium-vector/kids-drawing-cartoon-vector-illustration-cute-music-note-icon-isolated-white_760559-3168.jpg"
+                alt="notes" class="doodle-item">
+            <img src="https://img.freepik.com/premium-vector/simple-hand-drawn-heart-illustration-isolated-white-background-cute-valentine-s-day-heart-doodle_645998-11.jpg"
+                alt="heart" class="doodle-item">
+            <img src="https://static.vecteezy.com/system/resources/previews/009/668/991/non_2x/cute-cartoon-speech-or-message-bubble-shape-doodle-style-element-free-png.png"
+                alt="bubble" class="doodle-item">
+            <img src="https://thumbs.dreamstime.com/b/music-staff-notes-vector-cartoon-white-background-196033230.jpg"
+                alt="notes" class="doodle-item">
+            <img src="https://img.freepik.com/premium-vector/simple-hand-drawn-heart-illustration-cute-valentine-s-day-heart-doodle-love-clipart_645998-540.jpg"
+                alt="heart" class="doodle-item">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/045/295/349/small/cartoon-doodle-shooting-star-png.png"
+                alt="star" class="doodle-item">
+            <img src="https://static.vecteezy.com/system/resources/previews/011/998/580/non_2x/cute-cartoon-speech-or-message-bubble-shape-doodle-style-element-free-png.png"
+                alt="bubble" class="doodle-item">
+            <img src="https://www.shutterstock.com/image-vector/music-notes-on-white-background-260nw-2502653083.jpg"
+                alt="notes" class="doodle-item">
+            <img src="https://images.rawpixel.com/image_800/cHJpdmF0ZS90ZW1wbGF0ZXMvZmlsZXMvY3JlYXRlX3Rvb2wvMjAyNC0wNy8wMWoyZHhucHBxMHNocjFtOHd6NzYzdjIwOS1seWZteTZhbi5qcGc.jpg"
+                alt="heart" class="doodle-item">
+            <img src="https://img.freepik.com/premium-photo/shooting-star-doodle-png-sticker-cute-illustration-colorful-retro-design-isolated-with-white_660230-46984.jpg"
+                alt="star" class="doodle-item">
+        </div>
+    </div>
+
+    <!-- Global Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">Speech Buddy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aiprognosistool.html">AI Prognosis Tool</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gamesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Therapy Games
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="gamesDropdown">
+                            <li><a class="dropdown-item" href="articulation_adventures.html">Articulation Adventures</a>
+                            </li>
+                            <li><a class="dropdown-item" href="phonology_fun.html">Phonology Fun</a></li>
+                            <li><a class="dropdown-item" href="fluency_flow.html">Fluency Flow</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="therapygames.html">All Games Overview</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="progresstracker.html">Progress</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Resources
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
+                            <li><a class="dropdown-item" href="soundguides.html">Sound Practice Guides</a></li>
+                            <li><a class="dropdown-item" href="guide_rl_roadmap.html">R & L Roadmap</a></li>
+                            <li><a class="dropdown-item" href="guide_sibilants_fricatives.html">Sibilants &
+                                    Fricatives</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="about.html">About Speech Delays</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-primary ms-3 px-4"
+                            href="login.html">Login/Signup</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Child Profile Form -->
+    <section class="py-5 mt-5 flex-grow-1">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="profile-card mx-auto" data-aos="fade-up">
+                        <h2>Child Profile</h2>
+                        <p class="lead">Help us understand your child's needs to provide accurate AI-powered insights
+                        </p>
+
+                        <form id="profileForm" novalidate>
+                            <!-- Child’s Name/Alias -->
+                            <div class="mb-4">
+                                <label for="childName" class="form-label"><i class="fas fa-child"></i> Child's Name or
+                                    Alias</label>
+                                <input type="text" class="form-control" id="childName"
+                                    placeholder="e.g., Alex or Little Star (for privacy)" required>
+                            </div>
+
+                            <!-- Age -->
+                            <div class="mb-4">
+                                <label for="age" class="form-label"><i class="fas fa-birthday-cake"></i> Age (in
+                                    years)</label>
+                                <input type="number" class="form-control" id="age" min="2" max="18"
+                                    placeholder="e.g., 5" required>
+                            </div>
+
+                            <!-- Speech Disorder Category -->
+                            <div class="mb-4">
+                                <label for="disorder" class="form-label"><i class="fas fa-microphone-alt"></i> Primary
+                                    Speech Challenge</label>
+                                <select class="form-select" id="disorder" required>
+                                    <option value="" disabled selected>Select category</option>
+                                    <option value="articulation">Articulation Issues</option>
+                                    <option value="phonological">Phonological Delays</option>
+                                    <option value="stuttering">Stuttering (Fluency)</option>
+                                </select>
+                            </div>
+
+                            <!-- Specific Sound Errors (Multi-select checkboxes) -->
+                            <div class="mb-4">
+                                <label class="form-label"><i class="fas fa-volume-up"></i> Specific Sounds Struggled
+                                    With</label>
+                                <div class="row g-3">
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="r" id="soundR">
+                                            <label class="form-check-label" for="soundR">'R' sounds</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="s" id="soundS">
+                                            <label class="form-check-label" for="soundS">'S' / 'Z' sounds
+                                                (lisping)</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="l" id="soundL">
+                                            <label class="form-check-label" for="soundL">'L' sounds</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="th" id="soundTH">
+                                            <label class="form-check-label" for="soundTH">'TH' sounds</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="k" id="soundK">
+                                            <label class="form-check-label" for="soundK">'K' / 'G' sounds</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="other"
+                                                id="soundOther">
+                                            <label class="form-check-label" for="soundOther">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session Notes -->
+                            <div class="mb-4">
+                                <label for="notes" class="form-label"><i class="fas fa-sticky-note"></i> Recent
+                                    Observations / Session Notes</label>
+                                <textarea class="form-control" id="notes" rows="4"
+                                    placeholder="e.g., Improved 's' in words this week, still substituting 'w' for 'r'..."></textarea>
+                            </div>
+
+                            <!-- Progress Frequency -->
+                            <div class="mb-5">
+                                <label for="frequency" class="form-label"><i class="fas fa-calendar-week"></i> Therapy
+                                    Sessions Per Week</label>
+                                <select class="form-select" id="frequency" required>
+                                    <option value="" disabled selected>Select frequency</option>
+                                    <option value="1">1 session</option>
+                                    <option value="2">2 sessions</option>
+                                    <option value="3">3 sessions</option>
+                                    <option value="4">4 sessions</option>
+                                    <option value="5+">5 or more</option>
+                                </select>
+                            </div>
+
+                            <!-- Privacy & Ethics Note -->
+                            <div class="privacy-note text-center">
+                                <i class="fas fa-lock me-2"></i>
+                                Data will be processed using synthetic benchmarks for ethical reasons to ensure privacy.
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-cta-primary btn-lg">Submit & Analyze</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <p class="mb-4"><strong>Disclaimer:</strong> Speech Buddy is for educational and supplemental
+                        purposes only and is not a substitute for professional speech-language pathology assessment or
+                        treatment. Always consult a qualified SLP for individual concerns.</p>
+                    <div class="social-icons mb-4">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p><a href="#" class="text-white text-decoration-underline">Contact Us</a> | © 2026 Speech Buddy.
+                        All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Basic form validation (all fields required)
+        document.getElementById('profileForm').addEventListener('submit', function (e) {
+            if (!this.checkValidity()) {
+                e.preventDefault();
+                this.reportValidity();
+            }
+        });
+    </script>
+</body>
+
+</html>
